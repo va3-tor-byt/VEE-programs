@@ -4,7 +4,7 @@ def w(s): L.append(s)
 def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 
 rtf=(r"{\rtf1\ansi\deff0{\fonttbl{\f0\fswiss Arial;}}{\colortbl ;\red0\green0\blue160;\red0\green0\blue0;\red200\green0\blue0;}"
- r"\pard\qc\cf1\b\fs32 33600B AM / FM Explorer\par\cf2\fs20 Seneca College - Communications Lab\b0\par\pard\par"
+ r"\pard\qc\cf1\b\fs32 33600B AM / FM Explorer\par\cf2\fs20 Communications Lab\b0\par\pard\par"
  r"\fs20 This program sets the Keysight 33600B waveform generator to a sine carrier with \cf1\b AM\cf2\b0  or \cf1\b FM\cf2\b0  modulation over the lab LAN. "
  r"View the result on the scope and signal analyzer. The plot on the right shows the expected time-domain waveform.\par\par"
  r"\b Instructions:\b0\par"

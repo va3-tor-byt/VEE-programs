@@ -104,7 +104,7 @@ for s in ['(saveFormat "7.0")','(date "%s ")'%datetime.datetime.now().strftime("
  '(device 0 ROOTCONTEXT','(properties','(variableName Main)','(variableScope glob)','(trigMode deg)',f'(nextID {N})',
  '(popupTitleText "33600B AM / FM Explorer")','(popupMoveable 1)','(deleteGlobals 0))','(deviceList']: w(s)
 
-label(0,"33600B AM / FM Explorer  -  Seneca College Communications Lab")
+label(0,"33600B AM / FM Explorer  -  Communications Lab")
 note(1)
 dlg(2); formula(3,"Station IP (start)",IPX,["A"]); setvar(4)
 loop(5)

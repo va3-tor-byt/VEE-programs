@@ -1,5 +1,5 @@
 (saveFormat "7.0")
-(date "Sun 20/Dec/2026 21:09:07 ")
+(date "Sun 20/Dec/2026 21:24:59 ")
 (veerev "9.32.17704.1")
 (platform "PC")
 (execMode v6)
@@ -20,9 +20,9 @@
 (deviceList
 (device 0 LABEL
 (properties
-(name "33600B AM / FM Explorer  -  Seneca College Communications Lab")
+(name "33600B AM / FM Explorer  -  Communications Lab")
 (variableScope cont)
-(labelValue "33600B AM / FM Explorer  -  Seneca College Communications Lab"))
+(labelValue "33600B AM / FM Explorer  -  Communications Lab"))
 (implementation))
 (device 1 NOTE
 (properties

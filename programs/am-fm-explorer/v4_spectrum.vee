@@ -1,5 +1,5 @@
 (saveFormat "7.0")
-(date "Sun 20/Dec/2026 20:56:59 ")
+(date "Sun 20/Dec/2026 21:24:59 ")
 (veerev "9.32.17704.1")
 (platform "PC")
 (execMode v6)
@@ -22,7 +22,7 @@
 (properties
 (variableScope cont)
 (text2 1
-"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;\\red0\\green120\\blue0;}\\pard\\qc\\cf1\\b\\fs30 33600B AM / FM Explorer\\par \\cf2\\fs18 Seneca College - Communications Lab\\b0\\par \\pard\\fs18\\par Set a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0 , predict the result, then confirm it on the scope and signal analyzer.\\par \\par \\b 1.\\b0  Enter your bench number when asked (10.32.82.\\b x\\b0 ).\\par \\b 2.\\b0  Pick the modulation and move the sliders - plots and predictions update live.\\par \\b 3.\\b0  Press \\cf4\\b Transfer\\cf2\\b0  to send the settings to the generator.\\par \\b 4.\\b0  Compare the analyzer and scope with the predictions.  \\cf3\\b Quit\\cf2\\b0  when done.\\par }"
+"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;\\red0\\green120\\blue0;}\\pard\\qc\\cf1\\b\\fs30 33600B AM / FM Explorer\\par \\cf2\\fs18 Communications Lab\\b0\\par \\pard\\fs18\\par Set a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0 , predict the result, then confirm it on the scope and signal analyzer.\\par \\par \\b 1.\\b0  Enter your bench number when asked (10.32.82.\\b x\\b0 ).\\par \\b 2.\\b0  Pick the modulation and move the sliders - plots and predictions update live.\\par \\b 3.\\b0  Press \\cf4\\b Transfer\\cf2\\b0  to send the settings to the generator.\\par \\b 4.\\b0  Compare the analyzer and scope with the predictions.  \\cf3\\b Quit\\cf2\\b0  when done.\\par }"
 )))
 (device 1 TOGGLE25
 (properties

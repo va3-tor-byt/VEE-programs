@@ -1,5 +1,5 @@
 (saveFormat "7.0")
-(date "Sun 20/Dec/2026 20:47:20 ")
+(date "Sun 20/Dec/2026 21:24:59 ")
 (veerev "9.32.17704.1")
 (platform "PC")
 (execMode v6)
@@ -22,7 +22,7 @@
 (properties
 (variableScope cont)
 (text2 1
-"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;\\red0\\green120\\blue0;}\\pard\\qc\\cf1\\b\\fs30 33600B AM / FM Explorer\\par\\cf2\\fs18 Seneca College - Communications Lab\\b0\\par\\pard\\fs18\\parSets the Keysight 33600B to a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0  over the lab LAN. Observe the result on the scope and signal analyzer and compare it with the plot and the calculated values.\\par\\par\\b Instructions:\\b0\\par1) Enter your bench number when asked (10.32.82.\\b x\\b0 ). Use \\cf4\\b Select Station\\cf2\\b0  to change it.\\par2) Choose the modulation and set the sliders. The plot updates live.\\par3) Press \\cf4\\b Transfer\\cf2\\b0  to send the settings to the generator.\\par4) The reply should show the generator ID and +0, No error.\\par5) Press \\cf3\\b Quit\\cf2\\b0  when finished.\\par\\par\\cf3\\i Plot note: when the carrier is much faster than the modulation, a slower carrier is drawn so the envelope stays visible.\\i0\\cf2\\par}"
+"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;\\red0\\green120\\blue0;}\\pard\\qc\\cf1\\b\\fs30 33600B AM / FM Explorer\\par\\cf2\\fs18 Communications Lab\\b0\\par\\pard\\fs18\\parSets the Keysight 33600B to a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0  over the lab LAN. Observe the result on the scope and signal analyzer and compare it with the plot and the calculated values.\\par\\par\\b Instructions:\\b0\\par1) Enter your bench number when asked (10.32.82.\\b x\\b0 ). Use \\cf4\\b Select Station\\cf2\\b0  to change it.\\par2) Choose the modulation and set the sliders. The plot updates live.\\par3) Press \\cf4\\b Transfer\\cf2\\b0  to send the settings to the generator.\\par4) The reply should show the generator ID and +0, No error.\\par5) Press \\cf3\\b Quit\\cf2\\b0  when finished.\\par\\par\\cf3\\i Plot note: when the carrier is much faster than the modulation, a slower carrier is drawn so the envelope stays visible.\\i0\\cf2\\par}"
 )))
 (device 1 TOGGLE25
 (properties

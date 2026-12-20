@@ -4,7 +4,7 @@ def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def close(n=1): L[-1]+=')'*n
 
 rtf=(r"{\rtf1\ansi\deff0{\fonttbl{\f0\fswiss Arial;}}{\colortbl ;\red0\green0\blue160;\red0\green0\blue0;\red200\green0\blue0;\red0\green120\blue0;}"
- r"\pard\qc\cf1\b\fs30 33600B AM / FM Explorer\par\cf2\fs18 Seneca College - Communications Lab\b0\par\pard\fs18\par"
+ r"\pard\qc\cf1\b\fs30 33600B AM / FM Explorer\par\cf2\fs18 Communications Lab\b0\par\pard\fs18\par"
  r"Sets the Keysight 33600B to a sine carrier with \cf1\b AM\cf2\b0  or \cf1\b FM\cf2\b0  over the lab LAN. "
  r"Observe the result on the scope and signal analyzer and compare it with the plot and the calculated values.\par\par"
  r"\b Instructions:\b0\par"

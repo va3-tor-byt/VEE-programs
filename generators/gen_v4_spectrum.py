@@ -4,7 +4,7 @@ def q(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def close(n=1): L[-1]+=')'*n
 
 rtf=(r"{\rtf1\ansi\deff0{\fonttbl{\f0\fswiss Arial;}}{\colortbl ;\red0\green0\blue160;\red0\green0\blue0;\red200\green0\blue0;\red0\green120\blue0;}"
- r"\pard\qc\cf1\b\fs30 33600B AM / FM Explorer\par \cf2\fs18 Seneca College - Communications Lab\b0\par \pard\fs18\par "
+ r"\pard\qc\cf1\b\fs30 33600B AM / FM Explorer\par \cf2\fs18 Communications Lab\b0\par \pard\fs18\par "
  r"Set a sine carrier with \cf1\b AM\cf2\b0  or \cf1\b FM\cf2\b0 , predict the result, then confirm it on the scope and signal analyzer.\par \par "
  r"\b 1.\b0  Enter your bench number when asked (10.32.82.\b x\b0 ).\par "
  r"\b 2.\b0  Pick the modulation and move the sliders - plots and predictions update live.\par "

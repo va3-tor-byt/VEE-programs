@@ -1,5 +1,5 @@
 (saveFormat "7.0")
-(date "Sun 20/Dec/2026 20:28:34 ")
+(date "Sun 20/Dec/2026 21:24:59 ")
 (veerev "9.32.17704.1")
 (platform "PC")
 (execMode v6)
@@ -22,7 +22,7 @@
 (properties
 (variableScope cont)
 (text2 1
-"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;}\\pard\\qc\\cf1\\b\\fs32 33600B AM / FM Explorer\\par\\cf2\\fs20 Seneca College - Communications Lab\\b0\\par\\pard\\par\\fs20 This program sets the Keysight 33600B waveform generator to a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0  modulation over the lab LAN. View the result on the scope and signal analyzer. The plot on the right shows the expected time-domain waveform.\\par\\par\\b Instructions:\\b0\\par1) Enter your bench number (last part of the IP address, 10.32.82.\\b x\\b0 ).\\par2) Choose the modulation and set the sliders.\\par3) Press \\b Run\\b0  to update the plot and send the settings to the generator.\\par4) Check the reply box: you should see the generator ID and +0, No error.\\par\\par\\cf3\\i Note: if the carrier is much faster than the modulating signal, the plot uses a slower carrier so the envelope stays visible.\\i0\\cf2\\par}"
+"{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fswiss Arial;}}{\\colortbl ;\\red0\\green0\\blue160;\\red0\\green0\\blue0;\\red200\\green0\\blue0;}\\pard\\qc\\cf1\\b\\fs32 33600B AM / FM Explorer\\par\\cf2\\fs20 Communications Lab\\b0\\par\\pard\\par\\fs20 This program sets the Keysight 33600B waveform generator to a sine carrier with \\cf1\\b AM\\cf2\\b0  or \\cf1\\b FM\\cf2\\b0  modulation over the lab LAN. View the result on the scope and signal analyzer. The plot on the right shows the expected time-domain waveform.\\par\\par\\b Instructions:\\b0\\par1) Enter your bench number (last part of the IP address, 10.32.82.\\b x\\b0 ).\\par2) Choose the modulation and set the sliders.\\par3) Press \\b Run\\b0  to update the plot and send the settings to the generator.\\par4) Check the reply box: you should see the generator ID and +0, No error.\\par\\par\\cf3\\i Note: if the carrier is much faster than the modulating signal, the plot uses a slower carrier so the envelope stays visible.\\i0\\cf2\\par}"
 )))
 (device 1 CONSTANT
 (properties

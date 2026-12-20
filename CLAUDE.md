@@ -9,3 +9,4 @@
 - The lab PC runs at 125% DPI. Harry can't bench-test over the break, so programs must also run their display side offline.
 - Use the event pattern in docs (Until Break → OK buttons → Next; autoTrigger sliders), and only formula functions listed as confirmed.
 - Keysight example .vee files are copyrighted: never commit them while this repo is public.
+- Keep the college's name (and colleagues' names) out of the repo: it's public. Use generic wording like "Communications Lab".
