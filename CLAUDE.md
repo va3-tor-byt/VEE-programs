@@ -7,3 +7,5 @@
 - Run `python tools/check_vee.py` on every generated file before handing it over.
 - Panels: about 906x696 logical px. Titled widgets draw a ~22 px title bar above their extent. In RTF text, put a space after `\par`.
 - The lab PC runs at 125% DPI. Harry can't bench-test over the break, so programs must also run their display side offline.
+- Use the event pattern in docs (Until Break → OK buttons → Next; autoTrigger sliders), and only formula functions listed as confirmed.
+- Keysight example .vee files are copyrighted: never commit them while this repo is public.

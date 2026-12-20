@@ -28,4 +28,5 @@ Each program controls the **Keysight 33600B** waveform generator over the lab LA
 | AM/FM explorer | `programs/am-fm-explorer/v1_basic.vee` | Opens in VEE |
 | | `v2_panel.vee` | Opens in VEE; layout clipped |
 | | `v3_buttons.vee` | Not tested |
-| | `v4_spectrum.vee` | Current version: buttons, live time and spectrum plots, predictions. Fixed device-order bug; needs retest |
+| | `v4_spectrum.vee` | Toggle-polling version (superseded) |
+| | `v5_events.vee` | **Current:** Keysight-style OK buttons + Next, auto-execute sliders, live time/spectrum plots, predictions, error shown instead of crash. Not yet opened in VEE |

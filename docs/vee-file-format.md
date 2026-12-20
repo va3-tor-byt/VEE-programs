@@ -38,7 +38,7 @@ Everything here was confirmed from files saved by VEE Pro 9.32.17704.1 (saveForm
 | `TEXTDISPLAY` | one input "Data" |
 | `TOFROMSOCKET` | `(transactions 3 "WRITE TEXT a EOL" "READ TEXT x STR" "EXECUTE CLOSE")`; `(attr iopath socket "connect" "host" 5025 (readTerm "\n") (fs " ") (eol "\n") (multiField fullSyntax) (arrayFormat block) (timeout 5) (byteOrder 0))` |
 | control pin | `(input k (type control) (name "Host Name") (tag "Host Name") (requires (datatype Text) (shape "Scalar")) (lock name constraints) (optional yes))` |
-| `TOGGLE25` | outputs "Toggle"; carrier/widget `(scaled off) (format button\|check box)`. **Guess:** Reset control pin `(input 1 (type control) (name "Reset") (tag "Reset") (lock name constraints) (optional yes))` |
+| `TOGGLE25` | outputs "Toggle"; carrier/widget `(scaled off) (format button\|check box\|hrocker\|hslide\|vpaddle)`. Reset control pin (confirmed in Keysight examples): `(input 1 (type control) (name "Reset") (lock name constraints) (optional yes))` |
 | `ENUMCONSTANT` | radio buttons: `(value Enum (values ("A" 0) ("B" 1)) (data "A"))`, `(initValue Text ...)`; outputs Enum and Ordinal; `(format buttons)` |
 | `SLIDER` | `(range lo hi) (detents d)`, `(value Real64 ...)`, `(initValue Real ...)`; widget `(layout vertical) (fastmode off) (extratics)` |
 | `INPUTDLG` | `(prompt "...") (valueConstraint "strLen(value)>0") (vErrorMessage "...")`; outputs Value and Cancel; `(implementation (inputType "text"))` |
@@ -50,7 +50,15 @@ Everything here was confirmed from files saved by VEE Pro 9.32.17704.1 (saveForm
 | `REPEATUNTILBREAK` | output "Continuous"; shown as an icon, `loop.icn` |
 | `BREAK` | no interface |
 | `DELAY` | `(delay s)`; output Done |
-| `CONFIRM25` | OK button; output Go |
+| `CONFIRM25` | OK button; the button label is `(name "...")`; output Go. Widget has no format; `(bg "Green")` and `(font "Arial" 12 bold)` style it |
+| `NEXT` | `(device n NEXT (properties (variableScope cont)))`, sequence pins only; forces the enclosing loop to start its next iteration |
+| `EXITPROCESS` | `(properties (variableScope cont) (code 0))`; ends the program (the Quit button); icon `stop.icn` |
+| `JUNCTION` | inputs A, B, ...; output Data. Merges two wires into one input |
+| `LITERALCONSTANT` | Text constant: `(value Text (data "..."))` |
+| `MESSAGEBOX` | `(message "...") (symbol Information)`; input Message; output OK |
+| `DECLVAR` | `(scope con) (globalName "x")`, `(value Text (data ""))` |
+| exception pin | `(output k (type exception) (name "Error") (lock name constraints) (optional yes))`. Wire it to a Formula's sequence-in, with `errorInfo().Message` to read the error |
+| `IODEVICE` | Direct I/O, configured via `(sysconfig (iodevice "Name" (type TCPIP) ... (VISAddr "TCPIP0::a.b.c.d::inst0::INSTR")))` and `(implementation (ioDevType 18) (iopath "Name"))`. Transactions can build commands: `"WRITE TEXT chCmd+\"FUNC?\" EOL"`. A formula can change the address: `io.instr.VisaAddress = Address;` |
 | `TOGLOBAL` / `FROMGLOBAL` | Set / Get Variable, `(globalName "x")` |
 
 ## Panel layout lessons
@@ -60,8 +68,18 @@ Everything here was confirmed from files saved by VEE Pro 9.32.17704.1 (saveForm
 - The lab PC runs at 125% DPI.
 - `(titleBg "Light Blue Gray")` colours a title bar.
 
-## Interactive pattern (manual Fig 8-14)
-Until Break drives each toggle button through its sequence-in. Each toggle's output goes to an If/Then/Else (`A==1`) and also back to its own Reset pin. A Delay (0.25 s) in the loop keeps the CPU low. Quit goes to Break.
+## Interactive pattern (from Keysight's own Ag335xxa_01.vee; preferred)
+- Until Break's `Continuous` output pings the sequence-in of every OK button. Whichever is pressed runs its thread, which ends in a **Next** object, and Next re-arms all the buttons.
+- Quit/Exit goes to EXITPROCESS.
+- Controls that should update displays live get `(autoTrigger 1)` (Auto Execute). VEE keeps the last value on each formula input, so moving one slider re-runs the downstream formulas with the other inputs' previous values (see `complex.vee`).
+- The older polling alternative (manual Fig 8-14): Until Break plus toggles reset by their own output, If/Then/Else, and a Delay.
 
-## Not yet verified
-- `fft()`, `mag()`, `floor()`, `log10()`, `sqrt()`, `ramp()`, and array slicing `A[a:b]` inside formulas.
+## Other useful syntax
+- Multi-line formula: `(expr 2 "x = ...;" "x + 1;")`. A formula can set object properties, e.g. `Result.Visible = FALSE;` (object `variableName Result`).
+- LABEL header widget: `(bg "Blue Gray") (font "Arial" 16 bold) ... (borderStyle convex) ... (just c)`. Panel background: `(panelBg "Light Blue Gray")` as the last item in `(panel ...)`.
+- Display graph modes: `rectangular` (XY), `time` (waveform), `freqmag`, `strip`, `complex`, `polar`, `phasemag` (Smith). XYPLOT has inputs XData and YData1 for true X/Y plots.
+- Text array constant: `(value Text (numDims 1) (size n) (data [ "a" "b" ]))`.
+
+## Formula functions
+- Confirmed in examples: `ramp(n,from,thru)`, `fft(A)` (scale `fft(A)/totsize(A)`, ×2 for non-DC terms), `mag()`, `phase()`, `re()`, `abs()`, `log()`, `intPart()`, `fracPart()`, `totSize()`, `concat()`, `maxIndex()`, `minX()`, `rms()`, `strLen()`, `strFromLen()`, `charToInt()`, `asText()`, `errorInfo().Message`, `^`, slicing `A[a:b]`, `A[i]`, `PI`/`sin`/`cos`, triadic `c ? a : b` (scalar condition).
+- Not confirmed, so avoid: `floor`, `round`, `sqrt`, `log10` (use `log(x)/log(10)`).
