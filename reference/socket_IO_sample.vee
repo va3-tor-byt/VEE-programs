@@ -1,0 +1,61 @@
+(saveFormat "7.0")
+(date "Sun 20/Dec/2026 14:59:12 ")
+(veerev "9.32.17704.1")
+(platform "PC")
+(execMode v6)
+(prefExecMode v9)
+(filterNAN 0)
+(workspaceStackingOrder M)
+(sysconfig)
+(SaveCF no)
+(device 0 ROOTCONTEXT
+(properties
+(variableName Main)
+(variableScope glob)
+(trigMode deg)
+(nextID 1)
+(popupTitleText "Untitled")
+(popupMoveable 1))
+(deviceList
+(device 0 TOFROMSOCKET
+(properties
+(variableScope cont)
+(transactions 3 "WRITE TEXT a EOL" "EXECUTE CLOSE" "WAIT INTERVAL:1"))
+(interface
+(input 1
+(name "a")
+(optional yes))
+(output 1
+(name "x")
+(optional yes)))
+(implementation
+(attr iopath socket "connect" "host" 5001
+(readTerm "\n")
+(fs " ")
+(eol "\n")
+(multiField fullSyntax)
+(arrayFormat block)
+(timeout 60)
+(byteOrder 0))))
+(configuration))
+(contextCarrier
+(wndRestoredOrigin 2 2)
+(wndRestoredExtent 702 385)
+(wndState max)
+(active detail)
+(detail
+(extent 694 563)
+(anchorPt 0 0)
+(configuration
+(devCarrierFor 0
+(active open)
+(icon)
+(open
+(extent 264 186))
+(terminals on)
+(pinCenter 520 290))))
+(numberFormats
+(realFormat standard)
+(realSigDigits 4)
+(realRadixSpec 4)
+(integerBase decimal))))

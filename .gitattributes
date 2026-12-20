@@ -1,0 +1,3 @@
+# VEE files must keep their CRLF line endings exactly as VEE wrote them
+*.vee -text
+*.vxe binary

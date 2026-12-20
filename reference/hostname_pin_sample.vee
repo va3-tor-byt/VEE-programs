@@ -1,0 +1,337 @@
+(saveFormat "7.0")
+(date "Sun 20/Dec/2026 15:08:06 ")
+(veerev "9.32.17704.1")
+(platform "PC")
+(execMode v6)
+(prefExecMode v9)
+(filterNAN 0)
+(workspaceStackingOrder M)
+(sysconfig)
+(SaveCF no)
+(device 0 ROOTCONTEXT
+(properties
+(variableName Main)
+(variableScope glob)
+(trigMode deg)
+(nextID 12)
+(popupTitleText "33600B AM-FM Explorer")
+(popupMoveable 1))
+(deviceList
+(device 0 CONSTANT
+(properties
+(name "Bench octet (10.32.82.x)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  1))
+(initValue Int32
+(data  1))))
+(device 1 FORMULA
+(properties
+(name "Instrument IP")
+(variableScope cont)
+(expr 1 "\"10.32.82.\" + asText(A)"))
+(interface
+(input 1
+(name "A")
+(optional yes))
+(output 1
+(name "Result")
+(tag "Result")
+(lock name constraints)
+(optional yes))))
+(device 2 CONSTANT
+(properties
+(name "Mode: 0=Off 1=AM 2=FM")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  1))
+(initValue Int32
+(data  1))))
+(device 3 CONSTANT
+(properties
+(name "Carrier freq (Hz)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  1000000))
+(initValue Int32
+(data  1000000))))
+(device 4 CONSTANT
+(properties
+(name "Amplitude (mVpp)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  1000))
+(initValue Int32
+(data  1000))))
+(device 5 CONSTANT
+(properties
+(name "Mod freq (Hz)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  10000))
+(initValue Int32
+(data  10000))))
+(device 6 CONSTANT
+(properties
+(name "AM depth (%)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  50))
+(initValue Int32
+(data  50))))
+(device 7 CONSTANT
+(properties
+(name "FM deviation (Hz)")
+(variableScope cont)
+(enableEditing 1))
+(interface
+(output 1
+(name "Int32")
+(lock name constraints)))
+(implementation
+(value Int32
+(data  50000))
+(initValue Int32
+(data  50000))))
+(device 8 FORMULA
+(properties
+(name "SCPI command string")
+(variableScope cont)
+(expr 1
+"\"SOUR1:FUNC SIN;:SOUR1:FREQ \" + asText(fc) + \";:SOUR1:VOLT \" + asText(mv/1000) + \";:\" + (mode==1 ? \"SOUR1:AM:SOUR INT;:SOUR1:AM:INT:FUNC SIN;:SOUR1:AM:INT:FREQ \" + asText(fm) + \";:SOUR1:AM:DEPT \" + asText(depth) + \";:SOUR1:AM:STAT ON\" : (mode==2 ? \"SOUR1:FM:SOUR INT;:SOUR1:FM:INT:FUNC SIN;:SOUR1:FM:INT:FREQ \" + asText(fm) + \";:SOUR1:FM:DEV \" + asText(dev) + \";:SOUR1:FM:STAT ON\" : \"SOUR1:AM:STAT OFF;:SOUR1:FM:STAT OFF\")) + \";:OUTP1 ON;*IDN?;:SYST:ERR?\""
+))
+(interface
+(input 1
+(name "mode")
+(optional yes))
+(input 2
+(name "fc")
+(optional yes))
+(input 3
+(name "mv")
+(optional yes))
+(input 4
+(name "fm")
+(optional yes))
+(input 5
+(name "depth")
+(optional yes))
+(input 6
+(name "dev")
+(optional yes))
+(output 1
+(name "Result")
+(tag "Result")
+(lock name constraints)
+(optional yes))))
+(device 9 TOFROMSOCKET
+(properties
+(name "33600B (LAN socket 5025)")
+(variableScope cont)
+(transactions 3 "WRITE TEXT a EOL" "READ TEXT x STR" "EXECUTE CLOSE"))
+(interface
+(input 1
+(name "a")
+(optional yes))
+(input 2
+(type control)
+(name "Host Name")
+(tag "Host Name")
+(requires
+(datatype Text)
+(shape "Scalar"))
+(lock name constraints)
+(optional yes))
+(output 1
+(name "x")
+(optional yes)))
+(implementation
+(attr iopath socket "connect" "10.32.82.1" 5025
+(readTerm "\n")
+(fs " ")
+(eol "\n")
+(multiField fullSyntax)
+(arrayFormat block)
+(timeout 5)
+(byteOrder 0))))
+(device 10 TEXTDISPLAY
+(properties
+(name "SCPI sent to generator")
+(variableScope cont))
+(interface
+(input 1
+(name "Data"))))
+(device 11 TEXTDISPLAY
+(properties
+(name "Generator reply (*IDN? ; error)")
+(variableScope cont))
+(interface
+(input 1
+(name "Data"))))
+(configuration
+(connect D0:1 D1:1)
+(connect D1:0 D8:0)
+(connect D2:1 D8:1)
+(connect D3:1 D8:2)
+(connect D4:1 D8:3)
+(connect D5:1 D8:4)
+(connect D6:1 D8:5)
+(connect D7:1 D8:6)
+(connect D8:1 D9:1)
+(connect D1:1 D9:2)
+(connect D8:1 D10:1)
+(connect D9:1 D11:1)))
+(contextCarrier
+(wndRestoredOrigin 2 2)
+(wndRestoredExtent 1452 633)
+(wndState max)
+(active detail)
+(detail
+(extent 1134 924)
+(anchorPt -307 0)
+(configuration
+(devCarrierFor 0
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 90))
+(devCarrierFor 1
+(active open)
+(icon)
+(open
+(extent 260 50))
+(pinCenter 520 90))
+(devCarrierFor 2
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 220))
+(devCarrierFor 3
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 290))
+(devCarrierFor 4
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 360))
+(devCarrierFor 5
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 430))
+(devCarrierFor 6
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 500))
+(devCarrierFor 7
+(active open)
+(icon)
+(open
+(extent 200 30)
+(showFormat int))
+(pinCenter 170 570))
+(devCarrierFor 8
+(active open)
+(icon)
+(open
+(extent 300 220))
+(pinCenter 560 400))
+(devCarrierFor 9
+(active open)
+(icon)
+(open
+(extent 264 186))
+(pinCenter 1000 400))
+(devCarrierFor 10
+(active open)
+(icon)
+(open
+(extent 500 90))
+(pinCenter 1070 630))
+(devCarrierFor 11
+(active open)
+(icon)
+(open
+(extent 300 140))
+(pinCenter 1360 400))
+(connect D0:1 D1:1
+(points 2 272 90 387 90))
+(connect D1:0 D8:0
+(points 4 520 117 520 202 560 202 560 269))
+(connect D2:1 D8:1
+(points 4 272 220 288 220 288 350 407 320))
+(connect D3:1 D8:2
+(points 4 272 290 288 290 288 370 407 350))
+(connect D4:1 D8:3
+(points 4 272 360 288 360 288 390 407 380))
+(connect D5:1 D8:4
+(points 4 272 430 288 430 288 410 407 410))
+(connect D6:1 D8:5
+(points 4 272 500 288 500 288 430 407 440))
+(connect D7:1 D8:6
+(points 4 272 570 288 570 288 450 407 470))
+(connect D8:1 D9:1
+(points 4 712 400 790 400 790 350 865 350))
+(connect D1:1 D9:2
+(points 4 652 90 800 90 800 450 865 450))
+(connect D8:1 D10:1
+(points 4 712 400 790 400 790 630 817 630))
+(connect D9:1 D11:1
+(points 2 1134 400 1207 400)))
+(stackingOrder 0 1 2 3 4 5 6 7 8 11 10 9))
+(numberFormats
+(realFormat standard)
+(realSigDigits 6)
+(realRadixSpec 4)
+(integerBase decimal))))
