@@ -1,6 +1,6 @@
 # VEE Programs
 
-Keysight VEE Pro 9.32 lab programs for Seneca College communications courses (COM 455, COM 556, TRN 553, WCM 555).
+Keysight VEE Pro 9.32 lab programs for digital signal processing and communications labs.
 
 Each program controls the **Keysight 33600B** waveform generator over the lab LAN (`10.32.82.x`, raw SCPI on port 5025). The generator drives the scope and the signal analyzer. Students run the RunTime version (`.vxe`).
 
